@@ -190,11 +190,7 @@
                     }}
                   </td>
                   <td class="assigned-name">
-                    {{
-                      item.assignedTo?.name ||
-                        item.attendedBy?.name ||
-                        "Sin asignar"
-                    }}
+                    {{ getAssignedSeamstressesLabel(item) }}
                   </td>
                   <td class="item-action-cell">
                     <div class="flex gap-2">
