@@ -805,6 +805,17 @@ saveItemsEdit(): void {
       }});
   }
 
+  getAssignedSeamstressesLabel(item: RepairItem): string {
+    const assignedNames = [item.assignedTo?.name, item.attendedBy?.name]
+      .filter((name): name is string => Boolean(name && name.trim().length > 0));
+
+    if (!assignedNames.length) {
+      return 'Sin asignar';
+    }
+
+    return assignedNames.join(' / ');
+  }
+
   isSeamstressAlreadyAssigned(seamstress: User): boolean {
     return (this.repair?.items || []).some(item =>
       item.id !== this.selectedGarmentItem?.id &&
