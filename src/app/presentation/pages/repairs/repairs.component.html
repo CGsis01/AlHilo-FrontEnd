@@ -4,7 +4,7 @@
       <h1>Órdenes de reparación</h1>
       <p class="subtitle">Gestiona y realiza un seguimiento de todas las órdenes de reparación</p>
     </div>
-    <a routerLink="/repairs/new" class="btn-primary" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.RECEPTIONIST">
+    <a routerLink="/repairs/new" class="btn-primary" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.MANAGER || userRole?.code === UserRole.RECEPTIONIST">
       <span>➕</span> Nueva compostura
     </a>
   </div>

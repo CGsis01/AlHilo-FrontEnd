@@ -42,32 +42,32 @@ export class HeaderComponent implements OnChanges {
   }
 
   menuItems: MenuItem[] = [
-    { label: 'Dashboard', route: '/dashboard', icon: '📊', roles: [UserRoleCode.SUPERADMIN, UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST] },
+    { label: 'Dashboard', route: '/dashboard', icon: '📊', roles: [UserRoleCode.SUPERADMIN, UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST] },
     { 
       label: 'Catálogos', 
       icon: '📚', 
-      roles: [UserRoleCode.SUPERADMIN, UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST],
+      roles: [UserRoleCode.SUPERADMIN, UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST],
       children: [
         { 
           label: 'Sistema', 
           icon: '📚', 
-          roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST],
+          roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST],
           children: [
-            { label: 'Usuarios', route: '/users', icon: '👥', roles: [UserRoleCode.ADMIN] },
-            { label: 'Roles', route: '/roles', icon: '🎭', roles: [UserRoleCode.ADMIN] },
-            { label: 'Sucursales', route: '/stores', icon: '🏪', roles: [UserRoleCode.ADMIN] }
+            { label: 'Usuarios', route: '/users', icon: '👥', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER] },
+            { label: 'Roles', route: '/roles', icon: '🎭', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER] },
+            { label: 'Sucursales', route: '/stores', icon: '🏪', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER] }
           ]
         },
         { 
           label: 'Reparaciones', 
           icon: '📚', 
-          roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST],
+          roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST],
           children: [
-            { label: 'Clientes', route: '/customers', icon: '👤', roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST] },
-            { label: 'Materiales', route: '/materials', icon: '📦', roles: [UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST] },
-            { label: 'Complejidades', route: '/repair-complexities', icon: '⚙️', roles: [UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN] },
-            { label: 'Tipos de compostura', route: '/repair-types', icon: '📋', roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST] },
-            { label: 'Prendas', route: '/garments', icon: '👔', roles: [UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST] }
+            { label: 'Clientes', route: '/customers', icon: '👤', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST] },
+            { label: 'Materiales', route: '/materials', icon: '📦', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST] },
+            { label: 'Complejidades', route: '/repair-complexities', icon: '⚙️', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN] },
+            { label: 'Tipos de compostura', route: '/repair-types', icon: '📋', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST] },
+            { label: 'Prendas', route: '/garments', icon: '👔', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST] }
           ]
         },
         { 
@@ -80,10 +80,10 @@ export class HeaderComponent implements OnChanges {
         }
       ]
     },
-    { label: 'Composturas', route: '/repairs', icon: '🧵', roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST, UserRoleCode.SEAMSTRESS, UserRoleCode.HEADSEWING] },
-    { label: 'Nuevo Servicio', route: '/repairs/new', icon: '➕', roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST] },
-    { label: 'Reloj Checador', route: '/attendance', icon: '⏰', roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST] },
-    { label: 'Reportes', route: '/reports', icon: '📈', roles: [UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST] }
+    { label: 'Composturas', route: '/repairs', icon: '🧵', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST, UserRoleCode.SEAMSTRESS, UserRoleCode.HEADSEWING] },
+    { label: 'Nuevo Servicio', route: '/repairs/new', icon: '➕', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST] },
+    { label: 'Reloj Checador', route: '/attendance', icon: '⏰', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST] },
+    { label: 'Reportes', route: '/reports', icon: '📈', roles: [UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST] }
   ];
 
   ngOnChanges(changes: SimpleChanges): void {
