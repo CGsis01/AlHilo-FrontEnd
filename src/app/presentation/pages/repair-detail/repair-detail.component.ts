@@ -437,7 +437,7 @@ saveItemsEdit(): void {
     const currentUserId = this.authService.currentUser?.id;
 
     // Admin and Receptionist can manage all statuses
-    if (this.userRole.code === UserRoleCode.ADMIN)
+    if (this.userRole.code === UserRoleCode.ADMIN || this.userRole.code === UserRoleCode.MANAGER)
       return true;
 
     // Receptionist: can manage transitions between IN_PROGRESS, IN_VALIDATION, VALIDATED

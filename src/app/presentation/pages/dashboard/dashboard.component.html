@@ -62,25 +62,25 @@
   <div class="quick-actions">
     <h2>Acciones rápidas</h2>
     <div class="actions-grid">
-      <a routerLink="/repairs/new" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.RECEPTIONIST">
+      <a routerLink="/repairs/new" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.MANAGER || userRole?.code === UserRole.RECEPTIONIST">
         <span class="action-icon">➕</span>
         <h3>Nueva compostura</h3>
         <p>Crear una nueva orden de reparación</p>
       </a>
 
-      <a routerLink="/customers" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.RECEPTIONIST">
+      <a routerLink="/customers" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.MANAGER || userRole?.code === UserRole.RECEPTIONIST">
         <span class="action-icon">👤</span>
         <h3>Gestionar clientes</h3>
         <p>Ver y editar información de clientes</p>
       </a>
 
-      <a routerLink="/users" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN">
+      <a routerLink="/users" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.MANAGER">
         <span class="action-icon">👥</span>
         <h3>Gestionar usuarios</h3>
         <p>Ver y editar cuentas de usuario</p>
       </a>
 
-      <a routerLink="/reports" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.RECEPTIONIST">
+      <a routerLink="/reports" class="action-card" *ngIf="userRole?.code === UserRole.ADMIN || userRole?.code === UserRole.MANAGER || userRole?.code === UserRole.RECEPTIONIST">
         <span class="action-icon">📈</span>
         <h3>Reportes</h3>
         <p>Ver análisis y reportes</p>

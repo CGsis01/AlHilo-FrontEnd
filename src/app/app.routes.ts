@@ -21,7 +21,7 @@ export const routes: Routes = [
   {
     path: 'repairs/new',
     loadComponent: () => import('./presentation/pages/repair-form/repair-form.component').then(m => m.RepairFormComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST])]
   },
   {
     path: 'repairs/:id',
@@ -31,47 +31,47 @@ export const routes: Routes = [
   {
     path: 'users',
     loadComponent: () => import('./presentation/pages/users/users.component').then(m => m.UsersComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER])]
   },
   {
     path: 'reports',
     loadComponent: () => import('./presentation/pages/reports/reports.component').then(m => m.ReportsComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST])]
   },
   {
     path: 'roles',
     loadComponent: () => import('./presentation/pages/roles/roles.component').then(m => m.RolesComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER])]
   },
   {
     path: 'stores',
     loadComponent: () => import('./presentation/pages/stores/stores.component').then(m => m.StoresComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN])]
   },
   {
     path: 'materials',
     loadComponent: () => import('./presentation/pages/materials/materials.component').then(m => m.MaterialsComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST])]
   },
   {
     path: 'repair-complexities',
     loadComponent: () => import('./presentation/pages/repair-complexities/repair-complexities.component').then(m => m.RepairComplexitiesComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN])]
   },
   {
     path: 'repair-types',
     loadComponent: () => import('./presentation/pages/repair-types/repair-types.component').then(m => m.RepairTypesComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST])]
   },
   {
     path: 'garments',
     loadComponent: () => import('./presentation/pages/garments/garments.component').then(m => m.GarmentsComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.SUPERADMIN, UserRoleCode.RECEPTIONIST])]
   },
   {
     path: 'customers',
     loadComponent: () => import('./presentation/pages/customers/customers.component').then(m => m.CustomersComponent),
-    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.RECEPTIONIST])]
+    canActivate: [authGuard, roleGuard([UserRoleCode.ADMIN, UserRoleCode.MANAGER, UserRoleCode.RECEPTIONIST])]
   },
   {
     path: 'attendance',

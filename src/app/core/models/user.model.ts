@@ -3,6 +3,7 @@ import { Store } from '../models/store.model';
 export enum UserRoleCode {
   SUPERADMIN = 'SuperAdmin',
   ADMIN = 'Administrator',
+  MANAGER = 'Manager',
   RECEPTIONIST = 'Receptionist',
   HEADSEWING = 'HeadSewing',
   SEAMSTRESS = 'Seamstress'

@@ -106,6 +106,7 @@ export class UsersComponent implements OnInit, OnDestroy {
   getRoleClass(role: string): string {
     const roleMap: Record<string, string> = {
       'Administrator': 'role-admin',
+      'Manager': 'role-admin',
       'Receptionist': 'role-receptionist',
       'HeadSewing': 'role-headsewing',
       'Seamstress': 'role-seamstress'};
